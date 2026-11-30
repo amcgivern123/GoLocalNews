@@ -12,7 +12,10 @@ content:
     path: src/content/articles
     format: yaml-frontmatter
     filename: { template: "{year}-{month}-{day}-{primary}.md", field: create }
-    view: { primary: "title", sort: "date", order: "desc" }
+    view:
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
     fields:
       - name: title
         label: Headline
@@ -207,7 +210,10 @@ content:
     path: src/content/offers
     format: yaml-frontmatter
     filename: { template: "{year}-{month}-{day}-{primary}.md", field: create }
-    view: { primary: "business", sort: "ends", order: "asc" }
+    view:
+      primary: business
+      sort: [ends, business]
+      default: { sort: ends, order: asc }
     fields:
       - name: business
         label: Business name
